@@ -48,7 +48,7 @@ our community on [Discord](https://discord.gg/gvYN6hWGsa) and help shape the fut
 
 ---
 
-Sawgrass is a multiplayer platform for GTA VI on PC: our own dedicated server written in Rust, a client module loaded into the game, a scripting API for game
+Sawgrass is a multiplayer platform for GTA VI: our own dedicated server written in Rust, a client module loaded into the game, a scripting API for game
 modes, and the **Sawgrass Launcher**.
 
 ## The goal
@@ -338,7 +338,7 @@ provide or help get any part of the game, and nothing from the game is shared he
 | Part | What |
 |---|---|
 | **Dedicated server** (Rust) | One world for 4096 players: parallel tick, delta snapshots over QUIC, server authority, movement and cheat checks, durable storage |
-| **Client module** (Rust) | Loaded into the game on PC; connects it to any Sawgrass server and syncs players, cars and the world |
+| **Client module** (Rust) | Loaded into the game; connects it to any Sawgrass server and syncs players, cars and the world |
 | **Luau scripting** | A server's rules as resources: sandboxed Luau scripts with deadlines and memory caps over a public API |
 | **Web host** | Draws resources' web pages over the game |
 | **Load-test bots** (Rust) | Headless clients that speak the real protocol; also replay recorded sessions and drive the in-game auto tests |
