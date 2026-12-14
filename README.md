@@ -86,7 +86,7 @@ autonomous test lab. The launcher, player accounts and player-hosted servers are
 |:-:|:-:|
 | <img src="docs/assets/launcher-servers.png" alt="Launcher, Servers page" width="100%"> | <img src="/docs/assets/launcher-browse.png" alt="Launcher, Servers page" width="100%"> |
 | **Servers:** the selected server, its players and ping, and one Play button | **Browse:** every server in one table, with your own and your friends' servers on top |
-| <img src="/docs/assets/launcher-settings.png" alt="Launcher, Servers page" width="100%"> | <img src="/docs/assets/launcher-settings.png" alt="Launcher, Servers page" width="100%"> |
+| <img src="/docs/assets/launcher-host.png" alt="Launcher, Servers page" width="100%"> | <img src="/docs/assets/launcher-settings.png" alt="Launcher, Servers page" width="100%"> |
 | **Your own server:** a setup code and the install command for a VPS | **Settings:** the game file, your name, language, updates |
 
 
