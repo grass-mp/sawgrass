@@ -48,8 +48,7 @@ our community on [Discord](https://discord.gg/gvYN6hWGsa) and help shape the fut
 
 ---
 
-Sawgrass is a multiplayer platform for GTA VI (Xbox Series build 1.0.2.1) running on PC through a compatibility
-layer: our own dedicated server written in Rust, a client module loaded into the game, a scripting API for game
+Sawgrass is a multiplayer platform for GTA VI on PC: our own dedicated server written in Rust, a client module loaded into the game, a scripting API for game
 modes, and the **Sawgrass Launcher**.
 
 ## The goal
@@ -74,9 +73,9 @@ autonomous test lab. The launcher, player accounts and player-hosted servers are
 
 > [!IMPORTANT]
 > **Unofficial fan project.** Sawgrass is not affiliated with, endorsed or approved by Rockstar Games, Take-Two
-> Interactive, Microsoft or Xbox. No game files, game code, keys or download links are here, and none will be given.
+> Interactive. No game files, game code or download links are here, and none will be given.
 > Sawgrass doesn't help anyone get a copy of any game; use it only with a copy you have the right to use. It never
-> connects the game to Rockstar, GTA Online or Xbox services: sessions run on Sawgrass servers that players and
+> connects the game to Rockstar or GTA Online services: sessions run on Sawgrass servers that players and
 > communities host themselves. Free, no warranty. See [Legal](#legal).
 
 ---
@@ -86,7 +85,7 @@ autonomous test lab. The launcher, player accounts and player-hosted servers are
 | | |
 |:-:|:-:|
 | 📷 **[Screenshot placeholder: Launcher, Servers page]**<br><sub>`docs/assets/screens/launcher-servers.png`</sub> | 📷 **[Screenshot placeholder: Launcher, Browse (all servers)]**<br><sub>`docs/assets/screens/launcher-browse.png`</sub> |
-| **Servers:** the selected server, its players and ping, the compatibility layer, and one Play button | **Browse:** every server in one table, with your own and your friends' servers on top |
+| **Servers:** the selected server, its players and ping, and one Play button | **Browse:** every server in one table, with your own and your friends' servers on top |
 | 📷 **[Screenshot placeholder: Launcher, Your own server]**<br><sub>`docs/assets/screens/launcher-host.png`</sub> | 📷 **[Screenshot placeholder: Launcher, Settings]**<br><sub>`docs/assets/screens/launcher-settings.png`</sub> |
 | **Your own server:** a setup code and the install command for a VPS | **Settings:** the game file, your name, language, updates |
 | 📷 **[Screenshot placeholder: in game, two players and a shared car]**<br><sub>`docs/assets/screens/game-shared-car.png`</sub> | 📷 **[Screenshot placeholder: in game, a resource's web page]**<br><sub>`docs/assets/screens/game-web-page.png`</sub> |
@@ -101,7 +100,7 @@ test data.</sub>
 [Roadmap](#roadmap) · [Roadblocks](#roadblocks) · [Help us](#where-we-could-use-help) ·
 [Become a tester](#become-a-tester) · [Parts](#parts) · [How the work runs](#how-the-work-runs) · [Legal](#legal)
 
-<sub>Status as of **2026-12-14**: Launcher **0.3.24**, client protocol 36, game build Xbox Series 1.0.2.1. Every
+<sub>Status as of **2026-12-14**: Launcher **0.3.24**. Every
 claim below comes from the project's own capability map, test runs and lab reports.</sub>
 
 ## At a glance
@@ -125,7 +124,7 @@ claim below comes from the project's own capability map, test runs and lab repor
 - **Bans that hold.** A banned player is refused with the reason; the game tries three times, shows the reason and
   closes.
 - **The Sawgrass Launcher (0.3.24):** server list with live status, Telegram sign-in, signed downloads checked by
-  SHA-256 and an Ed25519 signature, a choice of compatibility layer, player-hosted servers joined by code, five
+  SHA-256 and an Ed25519 signature, player-hosted servers joined by code, five
   languages (English, Russian, Spanish, Portuguese, French).
 - **An autonomous test lab.** An agent starts the game, a local server and bots by itself and measures sync errors
   frame by frame. Its latest result: a remote player walking now stays within **4-5 cm** (p95) of where its owner
@@ -156,7 +155,7 @@ works. "Checked" means a person saw it work in the game on a named build, or an 
 
 | Feature | Progress | Done | Still to do |
 |---|---|---|---|
-| The launcher | ▰▰▰▰▰▰▰▰▱▱ 80 % | Server list, Telegram sign-in, signed downloads, compatibility layers, self-update, five languages | Server browser for many projects' servers; first-run download into an empty folder confirmed |
+| The launcher | ▰▰▰▰▰▰▰▰▱▱ 80 % | Server list, Telegram sign-in, signed downloads, self-update, five languages | Server browser for many projects' servers; first-run download into an empty folder confirmed |
 | Player-hosted servers | ▰▰▰▰▰▰▰▱▱▱ 70 % | One command on a Linux VPS, registration with the hub, join by `SG-XXXX` code, update and roll-back by the owner | Password-protected servers |
 | Modding kit | ▰▱▱▱▱▱▱▱▱▱ 10 % | A scripting API reference for resource authors; example resources | A resource template, a local server with bots to try a mod without the game, an API reference generated from the code, a guide for AI coding agents |
 | Scale | ▱▱▱▱▱▱▱▱▱▱ 0 % | 3,800 bots on two cores in load tests | Real players on public servers, gateways in their own processes, moderation |
@@ -249,7 +248,7 @@ Download it from [Releases](../../releases) or [sawgrass.online](https://sawgras
 
 | Page | What it does |
 |---|---|
-| **Servers** | The selected server: description, players and ping, which build it runs; the compatibility layer for your graphics card; the Ready card that says what is still missing; and **Play** |
+| **Servers** | The selected server: description, players and ping, which build it runs; the Ready card that says what is still missing; and **Play** |
 | **Browse** | Every server in one table; **My servers** (the ones you host) and the ones friends shared by code (`SG-XXXX`) on top |
 | **Your own server** | Create a server: a one-time setup code and the install command for your VPS; a new secret for a server you host |
 | **Guide** | How to join, step by step |
@@ -264,8 +263,6 @@ How it works:
   downloads nothing.
 - **The right build for each server.** Servers can run different builds; Play refuses a module that doesn't speak the
   server's protocol, and downloads the right one first.
-- **Compatibility layers.** The game runs on PC through a compatibility layer; the launcher offers the ones that fit
-  your graphics card and downloads only the one you pick.
 - **Self-update.** The launcher replaces itself only with a newer, checked version.
 - **Server passwords** are asked once, kept sealed on your PC, and never sent to the hub.
 
@@ -314,16 +311,12 @@ What's stopping us right now:
   handguns and two long guns, and melee weapons did not arrive in the first run.
 - **Jumps and climbs** are sent by their owner; the first two ways to make a remote player jump did nothing in the
   game, and the third is not yet confirmed.
-- **No command found yet** to break a single light of a car or to dent its body where it was hit.
+- **Not built yet:** breaking a single light of a car, and dents in its body where it was hit.
 - **A parked car can hang over the ground** for a while after it appears, until someone drives it.
-- **Compatibility layers.** The game runs on PC only through community compatibility layers that run the Xbox Series
-  build; every game or layer update can move the functions Sawgrass needs, and they are found again per build.
 
 ## Where we could use help
 
-- **Testers** with a PC that runs the game through a compatibility layer, for multiplayer sessions (see below).
-- **Reverse engineering** of the Xbox Series 1.0.2.1 build: animation phase, a single-light break, body dents,
-  putting a new vehicle on the ground, the game's weapon limits.
+- **Testers** with a gaming PC, for multiplayer sessions (see below).
 - **Rust:** server, client module, bots and tooling.
 - **Luau resource authors:** game modes and the reference roleplay server.
 - **More agent hands:** a person with their own AI coding agent can take a lane end to end under the project's rules.
@@ -336,7 +329,7 @@ We need people with a working setup who can play short sessions with other playe
 
 **[Apply on Discord](https://discord.gg/gvYN6hWGsa)**: tell us your graphics card and when you can play.
 
-What you need: a Windows PC with a graphics card that runs one of the compatibility layers the launcher offers, a
+What you need: a Windows gaming PC, a
 copy of the game you have the right to use that reaches free roam, and the Sawgrass Launcher. Sawgrass does not
 provide or help get any part of the game, and nothing from the game is shared here.
 
@@ -345,11 +338,11 @@ provide or help get any part of the game, and nothing from the game is shared he
 | Part | What |
 |---|---|
 | **Dedicated server** (Rust) | One world for 4096 players: parallel tick, delta snapshots over QUIC, server authority, movement and cheat checks, durable storage |
-| **Client module** (Rust) | Loaded into the game on PC through the compatibility layer's mod loader; connects it to any Sawgrass server and syncs players, cars and the world |
+| **Client module** (Rust) | Loaded into the game on PC; connects it to any Sawgrass server and syncs players, cars and the world |
 | **Luau scripting** | A server's rules as resources: sandboxed Luau scripts with deadlines and memory caps over a public API |
 | **Web host** | Draws resources' web pages over the game |
 | **Load-test bots** (Rust) | Headless clients that speak the real protocol; also replay recorded sessions and drive the in-game auto tests |
-| **Sawgrass Launcher** (Rust, egui) | Server list, sign-in, signed downloads, compatibility layers, player-hosted servers. **Source published with each release, AGPL-3.0** |
+| **Sawgrass Launcher** (Rust, egui) | Server list, sign-in, signed downloads, player-hosted servers. **Source published with each release, AGPL-3.0** |
 | **Hub** | Player accounts through Telegram, the list of player-hosted servers with join codes, signed client downloads |
 | **The lab** | Autonomous measurement of sync errors in the real game |
 
@@ -362,17 +355,14 @@ big choice was measured before it was made. People set the direction, play the t
 ## Legal
 
 Sawgrass is an unofficial, non-commercial fan project. It is not affiliated with, endorsed, sponsored or approved by
-Rockstar Games, Take-Two Interactive, Microsoft or Xbox. Grand Theft Auto, GTA, Grand Theft Auto VI and Rockstar
-Games are trademarks of Take-Two Interactive Software, Inc.; Xbox is a trademark of Microsoft. They are named only to
+Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA, Grand Theft Auto VI and Rockstar
+Games are trademarks of Take-Two Interactive Software, Inc. They are named only to
 say what Sawgrass works with.
 
-- **No game content.** This repository and its releases have no game files, game code, assets, keys, decryption
-  tools or download links, and won't give any. Sawgrass doesn't help anyone get a copy of any game. Use it only with
+- **No game content.** This repository and its releases have no game files, game code, assets or download
+  links, and won't give any. Sawgrass doesn't help anyone get a copy of any game. Use it only with
   a copy you have the right to use, and follow the laws and terms that apply to you.
-- **Offline from official services.** Sawgrass never connects the game to Rockstar Games, GTA Online or Xbox
-  network, and it isn't a cheat for any official online mode. Sessions run on Sawgrass servers.
-- **Third-party compatibility layers** are separate projects with their own licences; Sawgrass doesn't include the
-  game in them.
+- **Offline from official services.** Sawgrass never connects the game to Rockstar Games or GTA Online, and it isn't a cheat for any official online mode. Sessions run on Sawgrass servers.
 - **Free software, no warranty.** The Sawgrass Launcher is licensed under the GNU Affero General Public License
   v3.0 ([LICENSE-sawgrass-AGPL](LICENSE-sawgrass-AGPL)); provided as is, use at your own risk.
 - **Rights holders:** open an issue titled "Rights holder request" and the material will be taken down promptly.
