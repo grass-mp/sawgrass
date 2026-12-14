@@ -2,7 +2,7 @@
   <img src="docs/assets/logo.png" alt="Sawgrass" width="420">
 </p>
 
-<h3 align="center">A multiplayer platform for GTA VI on PC</h3>
+<h3 align="center">A multiplayer platform for GTA VI</h3>
 <p align="center"><b>Run your own server. Build your own game modes. Join with one launcher.</b></p>
 
 <p align="center">
