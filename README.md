@@ -2,28 +2,55 @@
   <img src="docs/assets/logo.png" alt="Sawgrass" width="420">
 </p>
 
-<h3 align="center">A multiplayer platform for GTA VI on PC: run your own server, build your own game modes</h3>
+<h3 align="center">A multiplayer platform for GTA VI on PC</h3>
+<p align="center"><b>Run your own server. Build your own game modes. Join with one launcher.</b></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/rust-2024_edition-14e1f0" alt="Rust 2024 edition">
-  <img src="https://img.shields.io/badge/target-4096_players_in_one_world-7cf000" alt="Target: 4096 players in one world">
-  <img src="https://img.shields.io/badge/launcher-0.3.24-14e1f0" alt="Launcher 0.3.24">
-  <a href="LICENSE-sawgrass-AGPL"><img src="https://img.shields.io/badge/launcher_licence-AGPL--3.0-7cf000" alt="Launcher licence: AGPL-3.0"></a>
-  <img src="https://img.shields.io/badge/built_by-people_%2B_AI_agents-7cf000" alt="Built by people and AI agents">
+  <a href="https://sawgrass.online"><img src="https://img.shields.io/badge/Website-sawgrass.online-7cf000?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website: sawgrass.online"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-Launcher_0.3.24-14e1f0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the launcher 0.3.24"></a>
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/gvYN6hWGsa"><img src="https://img.shields.io/badge/Discord-Sawgrass-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord: Sawgrass"></a>
+  <a href="https://discord.gg/gvYN6hWGsa"><img src="https://img.shields.io/badge/Discord-Join_us-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
   <a href="https://t.me/sawgrass_mp"><img src="https://img.shields.io/badge/Telegram-@sawgrass__mp-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram: @sawgrass_mp"></a>
   <a href="https://x.com/sawgrass_mp"><img src="https://img.shields.io/badge/X-@sawgrass__mp-000000?style=for-the-badge&logo=x&logoColor=white" alt="X: @sawgrass_mp"></a>
 </p>
 
-<!-- TODO(Stiv): confirm or rewrite the name's meaning below. -->
-**Sawgrass** is named after the sharp-edged grass of the swamps and wetlands of Leonida, the state GTA VI is set in:
-it grows everywhere, it is hard to pull out, and there is a lot of it. That is the plan for this project too. Sawgrass
-is a multiplayer platform for GTA VI (Xbox Series build 1.0.2.1) running on PC through a compatibility layer. It is
-our own dedicated server written in Rust, a client module loaded into the game, a scripting API for game modes, and
-the **Sawgrass Launcher**.
+<p align="center">
+  <img src="https://img.shields.io/badge/target-4096_players_in_one_world-7cf000?style=flat-square" alt="Target: 4096 players in one world">
+  <img src="https://img.shields.io/badge/written_in-Rust_2024-14e1f0?style=flat-square&logo=rust&logoColor=white" alt="Written in Rust 2024">
+  <a href="LICENSE-sawgrass-AGPL"><img src="https://img.shields.io/badge/launcher_licence-AGPL--3.0-7cf000?style=flat-square" alt="Launcher licence: AGPL-3.0"></a>
+  <img src="https://img.shields.io/badge/built_by-people_%2B_AI_agents-14e1f0?style=flat-square" alt="Built by people and AI agents">
+</p>
+
+<p align="center">
+  <a href="https://sawgrass.online">Website</a> ·
+  <a href="../../releases">Releases</a> ·
+  <a href="#at-a-glance">At a glance</a> ·
+  <a href="#progress">Progress</a> ·
+  <a href="#the-sawgrass-launcher">Launcher</a> ·
+  <a href="#hosting-a-server">Hosting</a> ·
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="#become-a-tester">Become a tester</a>
+</p>
+
+> [!IMPORTANT]
+> **What is in this repository:** the source code of the **Sawgrass Launcher** (AGPL-3.0) and its releases. The
+> server, the client module and the rest of the platform are developed in our own repositories and are not published
+> here. For the latest development updates and announcements, visit **[sawgrass.online](https://sawgrass.online)**
+> and join our **[Discord](https://discord.gg/gvYN6hWGsa)**.
+
+### We are looking for developers and playtesters!
+
+We are growing the team and looking for developers who want to work on the platform, and for players who want to
+join multiplayer tests, report bugs and help us improve Sawgrass. Whether you want to build it or play it first, join
+our community on [Discord](https://discord.gg/gvYN6hWGsa) and help shape the future of Sawgrass.
+
+---
+
+Sawgrass is a multiplayer platform for GTA VI (Xbox Series build 1.0.2.1) running on PC through a compatibility
+layer: our own dedicated server written in Rust, a client module loaded into the game, a scripting API for game
+modes, and the **Sawgrass Launcher**.
 
 ## The goal
 
@@ -218,7 +245,7 @@ Everything else is the normal game controls.
 ## The Sawgrass Launcher
 
 One program instead of scripts: `SawgrassLauncher.exe`, a single portable file written in Rust, no installer.
-Download it from [Releases](../../releases).
+Download it from [Releases](../../releases) or [sawgrass.online](https://sawgrass.online).
 
 | Page | What it does |
 |---|---|
@@ -301,14 +328,13 @@ What's stopping us right now:
 - **Luau resource authors:** game modes and the reference roleplay server.
 - **More agent hands:** a person with their own AI coding agent can take a lane end to end under the project's rules.
 
-Reach us on [Discord](https://discord.gg/gvYN6hWGsa) or [Telegram](https://t.me/sawgrass_mp).
+Reach us on [Discord](https://discord.gg/gvYN6hWGsa) or [Telegram](https://t.me/sawgrass_mp), or see [sawgrass.online](https://sawgrass.online).
 
 ## Become a tester
 
 We need people with a working setup who can play short sessions with other players and say what they see.
 
-<!-- TODO(Stiv): link the tester application form or the Discord channel for testers. -->
-**[Placeholder: how to apply]**
+**[Apply on Discord](https://discord.gg/gvYN6hWGsa)**: tell us your graphics card and when you can play.
 
 What you need: a Windows PC with a graphics card that runs one of the compatibility layers the launcher offers, a
 copy of the game you have the right to use that reaches free roam, and the Sawgrass Launcher. Sawgrass does not
