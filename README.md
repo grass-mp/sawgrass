@@ -88,11 +88,7 @@ autonomous test lab. The launcher, player accounts and player-hosted servers are
 | **Servers:** the selected server, its players and ping, and one Play button | **Browse:** every server in one table, with your own and your friends' servers on top |
 | <img src="/docs/assets/launcher-settings.png" alt="Launcher, Servers page" width="100%"> | <img src="/docs/assets/launcher-settings.png" alt="Launcher, Servers page" width="100%"> |
 | **Your own server:** a setup code and the install command for a VPS | **Settings:** the game file, your name, language, updates |
-| 📷 **[Screenshot placeholder: in game, two players and a shared car]**<br><sub>`docs/assets/screens/game-shared-car.png`</sub> | 📷 **[Screenshot placeholder: in game, a resource's web page]**<br><sub>`docs/assets/screens/game-web-page.png`</sub> |
-| **In game:** two players in one car, each in their own seat | **In game:** a server's web page drawn over the game |
 
-<sub>Screenshots taken by the launcher and the game on a tester's PC. Server names, addresses and players shown are
-test data.</sub>
 
 **Contents:** [At a glance](#at-a-glance) · [Progress](#progress) · [Where it stands](#where-it-stands) ·
 [How things are tested](#how-things-are-tested) · [What works today](#what-works-today) ·
