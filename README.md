@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://sawgrass.online"><img src="https://img.shields.io/badge/Website-sawgrass.online-7cf000?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website: sawgrass.online"></a>
-  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-Launcher_0.3.24-14e1f0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the launcher 0.3.24"></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/Download-Launcher_0.4.6-14e1f0?style=for-the-badge&logo=windows&logoColor=white" alt="Download the launcher 0.4.6"></a>
 </p>
 
 <p align="center">
@@ -67,9 +67,10 @@ Sawgrass is two things, and it is only finished when both are:
 
 **Where that stands:** the server side is built and load-tested with thousands of bots. In the game, players and
 bots meet on one Sawgrass server, walk, ride in one car and change seats, shoot, see car damage, and see web pages a
-server opens. Most of what one player sees of another is **built but not yet confirmed by a person in the game** (see
-[Progress](#progress)); the current work is moving those rows to "works" with automatic in-game tests and an
-autonomous test lab. The launcher, player accounts and player-hosted servers are built and in use by testers.
+server opens. In the last ten days much more was built: voice chat, client-side scripts, storage for resources,
+swimming, reloads, players' own outfits, and explosions that reach other players. Most of what one player sees of
+another is still **built but not yet confirmed by a person in the game** (see [Progress](#progress)), and confirming it
+is the current work. The launcher, player accounts, player-hosted servers and their web panel are in use.
 
 > [!IMPORTANT]
 > **Unofficial fan project.** Sawgrass is not affiliated with, endorsed or approved by Rockstar Games, Take-Two
@@ -96,8 +97,8 @@ autonomous test lab. The launcher, player accounts and player-hosted servers are
 [Roadmap](#roadmap) · [Roadblocks](#roadblocks) · [Help us](#where-we-could-use-help) ·
 [Become a tester](#become-a-tester) · [Parts](#parts) · [How the work runs](#how-the-work-runs) · [Legal](#legal)
 
-<sub>Status as of **2026-12-14**: Launcher **0.3.24**. Every
-claim below comes from the project's own capability map, test runs and lab reports.</sub>
+<sub>Status as of **2026-12-23**: Launcher **0.4.6**. Every claim below comes from the project's own capability map,
+merged changes, test runs and lab reports.</sub>
 
 ## At a glance
 
@@ -110,50 +111,61 @@ claim below comes from the project's own capability map, test runs and lab repor
 - **Players meet in the game.** Two or more players and test bots join one Sawgrass server from inside the game, see
   each other walk, run, crouch and jump, and see name tags over each other's heads, chosen by the server.
 - **Cars together.** Several players ride in one car, each in their own seat, change seats without getting out, and
-  every player sees the same damage: tyres, rims, doors, windows, fire and wrecks.
+  every player is meant to see the same damage: tyres, rims, doors, windows, fire and wrecks. In lab runs of the real
+  game, the damage a watching player saw matched the driver's in 9 runs out of 9.
+- **Voice and text chat.** Push-to-talk voice that fades with distance, and a text chat window. Both are built and
+  waiting for their first check in the game.
 - **An empty, quiet world.** While connected, the game's own pedestrians and traffic are removed, there is no wanted
   level, the police ignore players, and no story save is written.
 - **Separate worlds on one server.** Routing buckets: players in other buckets are not seen, and each bucket has its
   own clock and weather.
 - **Web pages in the game.** A server's resource can open a web page drawn over the game; what one player types on
   it reaches every player who has it open. The page's files come over the game connection.
+- **Game modes on both sides.** Resources run sandboxed Luau on the server and on the player's PC, keep data across
+  restarts, and can use map blips, markers, notices, key bindings, standing NPCs, map files and HTTP requests.
 - **Bans that hold.** A banned player is refused with the reason; the game tries three times, shows the reason and
   closes.
-- **The Sawgrass Launcher (0.3.24):** server list with live status, Telegram sign-in, signed downloads checked by
-  SHA-256 and an Ed25519 signature, player-hosted servers joined by code, five
-  languages (English, Russian, Spanish, Portuguese, French).
+- **The Sawgrass Launcher (0.4.6):** public servers with live status, sign-in with Telegram or Fluxer, signed
+  downloads checked by SHA-256 and an Ed25519 signature, player-hosted servers joined by code, a server list inside
+  the game, five languages (English, Russian, Spanish, Portuguese, French).
 - **An autonomous test lab.** An agent starts the game, a local server and bots by itself and measures sync errors
-  frame by frame. Its latest result: a remote player walking now stays within **4-5 cm** (p95) of where its owner
-  is, against 2.1-2.7 m before.
+  frame by frame. It now studies collisions between cars, and has recorded **327 of 327** vehicle models in the game.
 
 ## Progress
 
 The goal broken into the features a player would notice. **Progress** is our estimate from the project's capability
 map: every behaviour one player can see of another has a row, and a row counts in full when a person saw it work in
 the game, half when it is built and merged but not yet confirmed in the game, and a quarter when only part of it
-works. "Checked" means a person saw it work in the game on a named build, or an automatic test in the game passed.
+works. Changes merged by 2026-12-23 are counted. Three things are merged but left out: animations and handcuffs given
+by server scripts, which the game can't show yet, and the swing of a punch, which did not play when it was last tried.
+"Checked" means a person saw it work in the game on a named build, or an automatic test in the game passed.
 
 ### 1. One shared world
 
 | Feature | Progress | Checked in the game | Still to do |
 |---|---|---|---|
-| Other players on foot: place, pace, turning, crouch, jumps | ▰▰▰▰▱▱▱▱▱▱ 44 % | Name tags over heads; walking in the lab within 5 cm (p95) | Confirm jumps and climbs, each player's own body and clothes, swimming, cover; the walk animation in step with its owner |
-| Animations | ▰▰▰▱▱▱▱▱▱▱ 27 % | — | Confirm full-body and upper-body clips in the game; clips, handcuffs and freezing given by server scripts |
-| Driving | ▰▰▰▰▰▱▱▱▱▱ 51 % | Police cars with lightbar and markings, set by the server; trunks held by the server | Confirm smooth driving at speed, collisions; engine sound; parked cars resting on their wheels at once |
-| Getting in and seats | ▰▰▰▰▰▱▱▱▱▱ 54 % | Changing seats inside a car; a passenger taking the wheel the driver left | Confirm entry animations, getting out while moving, late joiners seeing seated players |
-| Car damage | ▰▰▰▰▱▱▱▱▱▱ 47 % | — (built: tyres, rims, doors, windows, fire, wrecks; automatic in-game scenarios written for each) | Broken single lights, dents where the car was hit |
-| Weapons and shooting | ▰▰▰▰▱▱▱▱▱▱ 45 % | A weapon given by the server arrives in about 3 s, earlier weapons kept (lab run) | Each of the game's 100 weapon items held as itself; reloading; ammo after a give |
-| Close combat, death and respawn | ▰▰▰▰▱▱▱▱▱▱ 46 % | — | Confirm punches, falls, death and respawn decided by the server; the punch's swing and flinch |
-| World and connection | ▰▰▰▰▰▱▱▱▱▱ 56 % | Same time of day; empty world; no wanted level; routing buckets; bans | Weather and doors confirmed; a loading page while joining; reasons for a refused join on that page |
-| Scripting and pages for game modes | ▰▰▰▰▰▰▰▰▰▱ 90 % | Web pages over the game, shared between players; F8 command box; pages installed by the launcher | Client-side scripts, storage for resources, world objects, map blips, notifications, key bindings, server NPCs |
+| Other players on foot: place, pace, turning, crouch, jumps, swimming | ▰▰▰▰▰▱▱▱▱▱ 48 % | Name tags over heads | Confirm walking and running in step, falls, swimming, each player's own body and outfit; jumps and climbs; taking cover |
+| Animations | ▰▰▰▱▱▱▱▱▱▱ 27 % | — | Confirm full-body and upper-body animations and the relayed body poses; clips, handcuffs and freezing given by server scripts |
+| Driving | ▰▰▰▰▰▱▱▱▱▱ 53 % | Police cars with lightbar and markings, set by the server; trunks held by the server; side hits between two cars at 20-40 m/s (lab run) | Confirm smooth driving at speed, engine and siren for others, helicopters and planes; parked cars resting on their wheels at once |
+| Getting in and seats | ▰▰▰▰▰▱▱▱▱▱ 54 % | Changing seats inside a car; a passenger taking the wheel the driver left | Confirm the smoother passenger ride, entry animations, getting out while moving, late joiners seeing seated players |
+| Car damage | ▰▰▰▰▰▱▱▱▱▱ 47 % | A watching player gets the damage the driver has, 9 runs of 9 (lab run) | Confirm each kind of damage by eye; broken single lights; dents where the car was hit |
+| Weapons and shooting | ▰▰▰▰▰▱▱▱▱▱ 47 % | A weapon given by the server arrives in about 3 s, earlier weapons kept (lab run) | Confirm aiming, reloads, weapon changes, weapons carried on the body, grenades and rockets for others; more than two handguns and two long guns |
+| Close combat, death and respawn | ▰▰▰▰▰▱▱▱▱▱ 46 % | — | Confirm punches, grabs, falls, death and respawn decided by the server; the punch's swing and flinch |
+| World and connection | ▰▰▰▰▰▰▱▱▱▱ 63 % | Same time of day; empty world; no wanted level; routing buckets; bans | Confirm the loading page while joining, join tickets, account bans, reconnecting; weather and doors in the game; the world running on behind the pause menu |
+| Scripting and pages for game modes | ▰▰▰▰▰▰▰▰▰▱ 88 % ¹ | Web pages over the game, shared between players; F8 command box; pages installed by the launcher; the admin menu (F2) | Confirm client scripts, blips, markers, notices, key bindings and NPCs; show placed objects in the game |
+
+<sub>¹ Covers only the four behaviours of pages and commands in the capability map. The new client-side functions are not
+in this number yet.</sub>
 
 ### 2. Joining and hosting
 
+These four are our own estimates; they have no rows in the capability map.
+
 | Feature | Progress | Done | Still to do |
 |---|---|---|---|
-| The launcher | ▰▰▰▰▰▰▰▰▱▱ 80 % | Server list, Telegram sign-in, signed downloads, self-update, five languages | Server browser for many projects' servers; first-run download into an empty folder confirmed |
-| Player-hosted servers | ▰▰▰▰▰▰▰▱▱▱ 70 % | One command on a Linux VPS, registration with the hub, join by `SG-XXXX` code, update and roll-back by the owner | Password-protected servers |
-| Modding kit | ▰▱▱▱▱▱▱▱▱▱ 10 % | A scripting API reference for resource authors; example resources | A resource template, a local server with bots to try a mod without the game, an API reference generated from the code, a guide for AI coding agents |
+| The launcher | ▰▰▰▰▰▰▰▰▱▱ 80 % | Public servers with search and favourites, server list in the game, sign-in with Telegram or Fluxer, signed downloads, self-update, five languages | First-run download into an empty folder confirmed |
+| Player-hosted servers | ▰▰▰▰▰▰▰▱▱▱ 70 % | One command on a Linux VPS, join by `SG-XXXX` code; a web panel with players, bans, resources, console, a team with roles, and automatic updates while the server is empty | Password-protected servers |
+| Modding kit | ▰▰▰▰▰▱▱▱▱▱ 50 % | A resource template, a local server with bots to try a mod without the game, an API reference generated from the code, a guide and checks for AI coding agents, example resources | Tried by authors outside the team; more complete examples |
 | Scale | ▱▱▱▱▱▱▱▱▱▱ 0 % | 3,800 bots on two cores in load tests | Real players on public servers, gateways in their own processes, moderation |
 
 ## Where it stands
@@ -163,10 +175,10 @@ works. "Checked" means a person saw it work in the game on a named build, or an 
 | 1 Foundation and measurements | Workspace, rules, CI; every big choice measured first (storage, transport, serialization, compression, visibility, scripting, voice, tick model) | ✅ Done |
 | 2 The server, without the game | Parallel tick for 4096 players, delta snapshots, movement and rate checks, durable storage, Luau resources; load-tested with bots | ✅ Done |
 | 3 Players in the game | The client module in the game, players and bots meeting in one world, name tags, the server's clock, an empty world | ✅ Done |
-| 4 Cars | Several players in one car, damage, police cars, trunks | 🛠️ In progress: car looks (colours, plates, mods) and cars across the streaming range |
-| 5 Shootouts, voice and looks | Weapons, health, death and respawn from the server; each player's own model and clothes; proximity voice | 🛠️ In progress |
-| 6 A platform for resources | Everything a game mode needs from the public API | 🛠️ In progress: server API, web pages, connection gate, buckets done; client scripts and storage next |
-| 7 Launcher, hub and modding kit | Launcher, accounts, player-hosted servers; a modding kit made for people and AI agents | 🛠️ In progress: launcher, hub and hosting built; modding kit next |
+| 4 Cars | Several players in one car, damage, police cars, trunks | 🛠️ In progress: colours, plates, mods and cars across the streaming range are built; collisions are being measured in the lab |
+| 5 Shootouts, voice and looks | Weapons, health, death and respawn from the server; each player's own model and clothes; proximity voice | 🛠️ In progress: all built, voice included; now being confirmed in the game |
+| 6 A platform for resources | Everything a game mode needs from the public API | 🛠️ In progress: server and client scripts, storage, web pages, blips, markers, NPCs and map files built; placed objects next |
+| 7 Launcher, hub and modding kit | Launcher, accounts, player-hosted servers; a modding kit made for people and AI agents | 🛠️ In progress: launcher, hub, hosting, web panel and the first modding kit built |
 | 8 Reference roleplay server | A full roleplay mode built only on the public API: characters, chat, inventory, economy, factions, admin tools | 🎯 Next |
 | 9 Scale | Real players on public servers, operations and moderation | ⚪ Later |
 
@@ -192,7 +204,7 @@ checks. A behaviour that nothing checks is marked as a known gap, not hidden.
 |---|---|---|
 | Joining a Sawgrass server from inside the game, with players and bots | Two players + bots | Players and bots meet in one world |
 | Name tags over each player's head, chosen by the server | Seen in the game (2026-12-05) | Shown with a player and bots |
-| A remote player walking where its owner walks | The lab (2026-12-14) | Position p95 **0.04-0.05 m** in three walking scenarios (budget 0.10 m), against 2.1-2.7 m without the change; heading p95 0.5-2.0°; the same action as its owner in 98.7-99.5 % of frames |
+| A remote player walking where its owner walks | The lab (2026-12-14), a lab build | Position p95 **0.04-0.05 m** in three walking scenarios (budget 0.10 m), against 2.1-2.7 m without the change. This exact change is not in the released build yet |
 | A weapon given by the server | The lab (2026-12-13) | Given in about 3 s, no crash or refusal, earlier weapons kept |
 | A banned player is refused | Seen in the game (2026-12-05) | The game tries three times, shows the reason and closes |
 
@@ -203,7 +215,9 @@ checks. A behaviour that nothing checks is marked as a known gap, not hidden.
 | Changing seats inside a car; a passenger taking the wheel the driver left | Seen in the game (2026-12-05) | No getting out needed |
 | Police cars: lightbar, markings and police tag set by the server | Seen in the game (2026-12-05) | Set on a civilian model by the server |
 | A car's trunk holds the same items for everyone | Seen in the game (2026-12-05) | The server keeps the items |
-| Seats, driving with two, damage, a ruined car | Built; automatic in-game scenarios written, results not yet published | The scenario: a bot walks to its car, takes every seat, drives, gets out of a moving car, and shoots a tyre, a window and a light; the server decides what breaks |
+| Two cars hitting each other from the side at 20-40 m/s | The lab (2026-12-17) | 29 hits: the hit car changed speed as it should, with no snap back. Wider collision measurements are still running |
+| Damage seen by a watching player | The lab (2026-12-17) | The same as the driver's in **9 of 9** runs; new damage arrives in 30-150 ms |
+| Seats, driving with two, a ruined car | Built; automatic in-game scenarios written, results not yet published | The scenario: a bot walks to its car, takes every seat, drives, gets out of a moving car, and shoots a tyre, a window and a light; the server decides what breaks |
 
 ### The world
 
@@ -215,6 +229,7 @@ checks. A behaviour that nothing checks is marked as a known gap, not hidden.
 | Routing buckets | Seen in the game (2026-12-05) | Players and entities in other buckets are not seen; each bucket's clock shows only there |
 | A resource's web page over the game, shared between players | Seen in the game (2026-12-05) | A note written on the demo board reached everyone with the page open |
 | Pages installed by the launcher | Seen in the game (2026-12-05) | The web host and its runtime installed by Play |
+| The admin menu: world, teleport, vehicles, appearance, weapons, players | Seen in the game (2026-12-16) | Opens over the game; its vehicle and character previews appear, with some twitching that has been worked on since |
 
 ### The server (without the game)
 
@@ -230,8 +245,11 @@ checks. A behaviour that nothing checks is marked as a known gap, not hidden.
 
 | Key | What it does |
 |---|---|
-| F6 | Developer menu: tools |
-| F7 | Developer menu: automatic tests and human checks |
+| F6 | The launcher's server list; on the project's test servers also the developer menu's tools |
+| N | Hold to talk (voice chat; the key can be changed) |
+| T | Text chat, on servers that run the chat resource |
+| F2 | Admin menu, for admins on servers that run it |
+| F7 | On the project's test servers: developer menu with automatic tests and human checks |
 | F8 | Command box: send a server command as your player and see the answer |
 | F5 | Take the keyboard and mouse back from every web page |
 
@@ -244,23 +262,28 @@ Download it from [Releases](../../releases) or [sawgrass.online](https://sawgras
 
 | Page | What it does |
 |---|---|
-| **Servers** | The selected server: description, players and ping, which build it runs; the Ready card that says what is still missing; and **Play** |
-| **Browse** | Every server in one table; **My servers** (the ones you host) and the ones friends shared by code (`SG-XXXX`) on top |
-| **Your own server** | Create a server: a one-time setup code and the install command for your VPS; a new secret for a server you host |
-| **Guide** | How to join, step by step |
-| **Settings** | The game file, your name, language (English, Russian, Spanish, Portuguese, French), updates, developer mode |
+| **Servers** | Every server in one table, public ones, yours and your friends', with search, filters and favourites; a friend's server is added by its code (`SG-XXXX`). Each server has a page with its description, players and ping, what is still missing, and **Play** |
+| **Your own server** | The servers you own or help to run; creating and managing one happens in the web panel, [panel.sawgrass.online](https://panel.sawgrass.online) |
+| **How to join** | Four steps to the game |
+| **Settings** | The game file, the compatibility layer, language (English, Russian, Spanish, Portuguese, French), account, updates, developer mode |
 
 How it works:
 
-- **Sign-in with Telegram.** The project's Telegram bot gives an access code; the session is sealed on your PC with
-  Windows DPAPI and never shown to anyone.
+- **Sign-in with Telegram or Fluxer** in the browser, or with an access code from the project's Telegram bot. The
+  session is sealed on your PC with Windows DPAPI and never shown to anyone.
+- **Your own compatibility layer.** You install the program that runs the game on Windows yourself; the launcher
+  downloads none. It finds known layers on your PC, or you give the path to one, and you can add several.
+- **Only the Sawgrass mod loads.** With a layer the launcher knows, your other mods are set aside while you play and
+  put back afterwards.
+- **The server list in the game.** F6 opens it while you play.
 - **Signed downloads.** Each build's file list is signed with Ed25519 and every file is checked by SHA-256 before it
   replaces the old one. Only missing or changed files are downloaded, and a switch back to a server you played on
   downloads nothing.
 - **The right build for each server.** Servers can run different builds; Play refuses a module that doesn't speak the
   server's protocol, and downloads the right one first.
 - **Self-update.** The launcher replaces itself only with a newer, checked version.
-- **Server passwords** are asked once, kept sealed on your PC, and never sent to the hub.
+- **Server passwords** are ready in the launcher (asked once, kept sealed on your PC, never sent to the hub); servers
+  do not support them yet.
 
 The launcher's source code is published with every release under AGPL-3.0.
 
@@ -268,10 +291,14 @@ The launcher's source code is published with every release under AGPL-3.0.
 
 Anyone can run a Sawgrass server on their own Linux VPS:
 
-1. In the launcher, open **Your own server** and press **Create server** to get a one-time setup code.
-2. On the VPS, run the install command the launcher shows. It installs a signed server release, registers it with the
+1. Open the web panel, [panel.sawgrass.online](https://panel.sawgrass.online), sign in with the account you use in the
+   launcher and create a server.
+2. On the VPS, run the install command the panel shows. It installs a signed server release, registers it with the
    hub and keeps it up to date; the owner can update and roll back.
 3. Share the server's `SG-XXXX` code with friends. They add it in the launcher and press Play.
+
+In the panel the owner also sees players, bans, the console and the log, starts and stops resources, adds their own
+from a zip link, and invites a team with roles and permissions.
 
 A player-hosted server serves its own resources and a mirror of the client build, so players download them from the
 owner's machine.
@@ -281,33 +308,35 @@ owner's machine.
 Top of the list right now:
 
 1. **Confirm in the game what is built.** Move the "built" rows of the capability map to "works", with automatic
-   in-game tests where the game can report a number and human checks where it can't.
-2. **Each player's own body.** Remote players made with their own model and clothes, not as copies of the local
-   player's character.
-3. **Animation in step.** Remote players are in the right place doing the right thing; the next lab stage puts their
-   steps in phase with their owner's.
+   in-game tests where the game can report a number and human checks where it can't. First: weapons between two
+   players, voice, swimming, players' own outfits.
+2. **Cars that collide right.** The lab measures contacts between cars at many speeds and angles, so that a crash ends
+   the same way for everyone.
+3. **Animation in step.** Remote players' steps and poses in phase with their owner's.
 4. **Weapons for real.** Every one of the game's 100 weapon items held and fired as itself, with the server deciding
    damage.
-5. **Cars across the streaming range** with no duplicates, and car looks (colours, plates, mods).
-6. **Client scripts and storage for resources,** then voice: a relay on the server and push-to-talk by distance.
+5. **Finish the resource platform:** placed objects shown in the game, animations given by scripts, voice channels
+   for radio and phone calls.
+6. **Password-protected servers.**
 7. **The reference roleplay server,** written only on the public API.
-8. **The modding kit:** a resource template, a local server with bots, a generated API reference, and rules an AI
-   coding agent can follow and check its own work against.
 
 ## Roadblocks
 
 What's stopping us right now:
 
-- **Remote players look like the local player.** They are copies of the local player's character for now; players'
-  models and clothes are held by the server but not shown until remote players are made with their own model.
-- **Animation out of step.** In the lab the remote player is in the right place (4-5 cm) and doing the right action
-  (99 % of frames), but its bones are 0.29-0.41 m off at p95 and its step is in phase in only 16-23 % of frames. This
-  needs the animation's phase.
-- **Weapons:** the game's single-item give works for one weapon at a time, but the game holds back weapons past two
-  handguns and two long guns, and melee weapons did not arrive in the first run.
+- **Checking takes people.** Features are merged faster than two or more players can sit down and confirm them in the
+  game. This is where testers help most.
+- **Animation out of step.** In the lab's walking runs the remote player was in the right place and doing the right
+  action, but its step was in phase in only 16-23 % of frames. Relayed body poses are now built to address this and
+  have not been measured yet.
+- **Hard crashes.** After a side hit at 50-70 m/s the player's own car sometimes freezes.
+- **Weapons:** the game holds back weapons past two handguns and two long guns; in a lab run 46 of the 100 weapon items
+  arrived.
 - **Jumps and climbs** are sent by their owner; the first two ways to make a remote player jump did nothing in the
   game, and the third is not yet confirmed.
-- **Not built yet:** breaking a single light of a car, and dents in its body where it was hit.
+- **Animations given by server scripts** and **placed objects** are held by the server, but the game does not show
+  them yet.
+- **Not built yet:** breaking a single light of a car, dents in its body where it was hit, and taking cover.
 - **A parked car can hang over the ground** for a while after it appears, until someone drives it.
 
 ## Where we could use help
@@ -326,7 +355,8 @@ We need people with a working setup who can play short sessions with other playe
 **[Apply on Discord](https://discord.gg/gvYN6hWGsa)**: tell us your graphics card and when you can play.
 
 What you need: a Windows gaming PC, a
-copy of the game you have the right to use that reaches free roam, and the Sawgrass Launcher. Sawgrass does not
+copy of the game you have the right to use that reaches free roam, a compatibility layer
+you installed yourself, and the Sawgrass Launcher. Sawgrass does not
 provide or help get any part of the game, and nothing from the game is shared here.
 
 ## Parts
@@ -339,7 +369,8 @@ provide or help get any part of the game, and nothing from the game is shared he
 | **Web host** | Draws resources' web pages over the game |
 | **Load-test bots** (Rust) | Headless clients that speak the real protocol; also replay recorded sessions and drive the in-game auto tests |
 | **Sawgrass Launcher** (Rust, egui) | Server list, sign-in, signed downloads, player-hosted servers. **Source published with each release, AGPL-3.0** |
-| **Hub** | Player accounts through Telegram, the list of player-hosted servers with join codes, signed client downloads |
+| **Hub** | Player accounts through Telegram and Fluxer, the list of player-hosted servers with join codes, signed client downloads |
+| **Web panel** | Creating and running a player-hosted server from the browser |
 | **The lab** | Autonomous measurement of sync errors in the real game |
 
 ## How the work runs
